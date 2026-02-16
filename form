@@ -1,0 +1,53 @@
+<?php
+ 
+ include("dbconnection.php");
+
+ $oper=$_REQUEST['oper'];
+ echo $oper.'----------';
+  if($oper=="adddetails")
+    {
+        $sql2=mysql_query("select MAX(Sno) as Sno from db_supplier ");
+         if(mysql_num_rows($sql2)==1)
+         {
+            $row2=mysql_fetch_array($sql2);
+            $Sno=$row2['Sno']+1;
+            echo $Sno;
+         }
+    }
+    if($oper == "savedetails")
+    {
+  
+     $id=$_REQUEST['id'];
+     $item=$_REQUEST['item'];
+     $date=$_REQUEST['date'];
+     $date=date('Y-m-d',strtotime($date));
+     $qty=$_REQUEST['qty'];
+     $model=$_REQUEST['model'];
+     $sr=$_REQUEST['sr'];
+     $server=$_REQUEST['server'];
+     $balance=$_REQUEST['balance'];
+     $issued=$_REQUEST['issued'];
+     $description=$_REQUEST['description'];
+     $manufacturer=$_REQUEST['manufacturer'];
+     $warranty=$_REQUEST['warranty'];
+     $warranty=date('Y-m-d',strtotime($warranty));
+     $issuedqty=$_REQUEST['issuedqty'];
+     $closing=$_REQUEST['closing'];
+  
+     
+     // echo $id.'--'.$name;
+     $sql3 = mysql_query("insert into db_issuedtransaction(tr_no,date,name,no_qty,model_no,issued_to,sr_no,description,manufacturer,balance_stock,warranty_dl,issued_qty,server,closing_stock)values('$id','$date','$item','&qty','$model','$sr','$description','$manufacturer','$balance','$warranty','$issuedqty','$closing')");
+
+
+     echo "insert into db_issuedtransaction(tr_no,date,name,no_qty,model_no,issued_to,sr_no,description,manufacturer,balance_stock,warranty_dl,issued_qty,server,closing_stock)values('$id','$date','$item','&qty','$model','$sr','$description','$manufacturer','$balance','$warranty','$issuedqty','$closing')";
+
+     if($sql3)
+     {
+       echo "Record saved successfully.";
+     }
+     else
+     {
+       echo "Could not save record.";
+     }
+}
+?>
